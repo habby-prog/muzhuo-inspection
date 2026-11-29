@@ -2,6 +2,7 @@ import { client } from '../../lib/sanity';
 import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { SITE_URL } from '../../lib/site'
 import { isSpanishSlug } from '../../lib/slug-lang';
 import { getBlogSeo } from '../../lib/blog-seo';
@@ -294,7 +295,9 @@ const ptComponents = {
 
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = await getPost(params.slug);
-  if (!post) return <div>Post not found</div>;
+  // 未知 slug 必须返回真正的 404（此前返回 200 + 空壳页，属于 soft 404，
+  // 会让 Google 把垃圾/失效 URL 当成有效页面抓取；2026-11-29 修复）
+  if (!post) notFound();
 
   const related = await getRelatedPosts(params.slug);
   const seo = getBlogSeo(params.slug);
