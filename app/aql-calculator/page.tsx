@@ -222,9 +222,23 @@ export default function AQLCalculator() {
     <div className="py-24 bg-slate-50 min-h-screen">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-black mb-4 uppercase">AQL Sampling Calculator</h1>
-          <p className="text-xl text-slate-500">Based on ISO 2859-1 (ANSI/ASQC Z1.4) standards.</p>
+          <h1 className="text-4xl md:text-5xl font-black mb-4 uppercase">AQL Calculator</h1>
+          <p className="text-xl text-slate-500">
+            Sample size, acceptance and rejection numbers from the ANSI/ASQ Z1.4 (ISO 2859-1) tables.
+          </p>
         </div>
+
+        <p className="mb-10 text-slate-600 leading-relaxed">
+          Buyers and inspectors use this calculator to turn a lot size and an inspection level into a
+          sampling plan both sides can check. Enter the lot quantity, pick General Inspection Level II
+          — the default in most AQL contracts — then set the AQL for each defect class: 0.65 for
+          critical, 2.5 for major and 4.0 for minor is a common starting point. The table returns the
+          sample size, the acceptance number (Ac) and the rejection number (Re) for that lot. For how
+          the code letters and switching rules work, read the{' '}
+          <a href="/aql-calculator-guide" className="text-primary-600 underline">AQL sampling guide</a>;
+          to have the plan applied on site, see{' '}
+          <a href="/services/psi" className="text-primary-600 underline">pre-shipment inspection</a>.
+        </p>
 
         <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
