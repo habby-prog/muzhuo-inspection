@@ -22,22 +22,49 @@ async function getBlogEntries(): Promise<{ slug: string; updated: string }[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const domain = SITE_URL
 
+  // 静态页面的真实内容更新日期（人工维护，取该页面文件最后一次实质改动的日期）。
+  // 之前静态页没有 lastModified，Google 只能按历史抓取节奏来，/services/psi 自 10-17 起
+  // 再没被重抓，11-16 的扩写等于白做；补上日期是为了给出明确的"这页变了"信号。
+  const lastMod: Record<string, string> = {
+    '': '2026-11-16',
+    '/es': '2026-11-23',
+    '/services': '2026-11-17',
+    '/services/factory-audit': '2026-11-17',
+    '/services/psi': '2026-11-17',
+    '/container-loading-supervision': '2026-11-17',
+    '/aql-calculator': '2026-11-30',
+    '/aql-calculator-guide': '2026-11-24',
+    '/blog': '2026-11-27',
+    '/case-studies': '2026-11-20',
+    '/sample-report': '2026-11-23',
+    '/about': '2026-11-16',
+    '/contact': '2026-11-16',
+    '/privacy': '2026-11-16',
+    '/terms': '2026-11-16',
+  }
+  const page = (path: string, changeFrequency: 'monthly' | 'weekly' | 'yearly', priority: number) => ({
+    url: path ? `${domain}${path}` : domain,
+    lastModified: new Date(`${lastMod[path] || '2026-11-16'}T00:00:00Z`),
+    changeFrequency,
+    priority,
+  })
+
   const staticPages: MetadataRoute.Sitemap = [
-    { url: domain, changeFrequency: 'monthly', priority: 1 },
-    { url: `${domain}/es`, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${domain}/services`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${domain}/services/factory-audit`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/services/psi`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/container-loading-supervision`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${domain}/aql-calculator`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/aql-calculator-guide`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/blog`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${domain}/case-studies`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/sample-report`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${domain}/about`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${domain}/contact`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${domain}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${domain}/terms`, changeFrequency: 'yearly', priority: 0.3 },
+    page('', 'monthly', 1),
+    page('/es', 'monthly', 0.9),
+    page('/services', 'monthly', 0.8),
+    page('/services/factory-audit', 'monthly', 0.7),
+    page('/services/psi', 'monthly', 0.7),
+    page('/container-loading-supervision', 'monthly', 0.8),
+    page('/aql-calculator', 'monthly', 0.7),
+    page('/aql-calculator-guide', 'monthly', 0.7),
+    page('/blog', 'weekly', 0.6),
+    page('/case-studies', 'monthly', 0.7),
+    page('/sample-report', 'monthly', 0.7),
+    page('/about', 'monthly', 0.5),
+    page('/contact', 'monthly', 0.5),
+    page('/privacy', 'yearly', 0.3),
+    page('/terms', 'yearly', 0.3),
   ]
 
   const posts = await getBlogEntries()
