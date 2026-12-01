@@ -4,8 +4,8 @@ import { SITE_URL } from '../lib/site'
 
 export const metadata: Metadata = pageMetadata(
   '/container-loading-supervision',
-  'China Container Loading Supervision: Scope, Process and Report',
-  'Container loading supervision in China: quantity and carton checks, container condition, loading sequence, securing and seal, photographed and reported within 24 hours of loading.',
+  'Container Loading Supervision in China: Scope, Process and Report',
+  'Container loading supervision in China: quantity and carton checks against the packing list, container condition, loading sequence, securing method and seal, photographed step by step and reported within 24 hours of loading.',
 )
 
 const FAQS: { q: string; a: string }[] = [
@@ -85,7 +85,7 @@ export default function ContainerLoadingSupervision() {
             </ol>
           </nav>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 leading-none">
-            China Container Loading Supervision
+            Container Loading Supervision in China
           </h1>
           <p className="text-xl text-slate-300 leading-relaxed max-w-3xl">
             The container is the last place where a cheap mistake becomes an expensive one. We stand at
@@ -109,9 +109,14 @@ export default function ContainerLoadingSupervision() {
             <p className="text-lg leading-8">
               Container loading supervision — CLS, sometimes called loading inspection or stuffing
               supervision — is the check that closes the gap between &quot;the goods passed inspection&quot;
-              and &quot;the goods are on the water&quot;. In that gap, cartons are moved, pallets are
-              re-stacked, leftovers are topped up, and a container chosen in a hurry turns out to have a
-              wet floor. None of it shows up in a quality report written three days earlier.
+              and &quot;the goods are on the water&quot;. A supervisor stands at the loading bay for the whole
+              loading window and records what actually goes in: the container number and seal number with
+              photos of both, carton and pallet counts against your packing list, the container&apos;s
+              condition before the first carton goes in, the securing method (dunnage, straps, airbags,
+              bracing) photographed in place, and the closed, sealed box. In that gap between inspection
+              and sailing, cartons are moved, pallets are re-stacked, leftovers are topped up, and a
+              container chosen in a hurry turns out to have a wet floor. None of it shows up in a quality
+              report written three days earlier.
             </p>
 
             <h2 className="text-2xl font-bold pt-4">What we check on site</h2>
