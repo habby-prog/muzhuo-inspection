@@ -4,7 +4,7 @@ import { SITE_URL } from '../../lib/site'
 
 export const metadata: Metadata = pageMetadata(
   '/services/factory-audit',
-  'Factory Audit in China: Supplier Verification | Muzhuo Inspection',
+  'Factory Audit in China: On-Site Inspection & Supplier Verification',
   'Factory audit in China: legal entity, capacity, equipment, quality system and working conditions verified on site, with a photo report in Chinese and English.',
 )
 
@@ -85,7 +85,7 @@ export default function FactoryAudit() {
             </ol>
           </nav>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 leading-none">
-            Factory Audit in China
+            Factory Audit & Inspection in China
           </h1>
           <p className="text-xl text-slate-300 leading-relaxed max-w-3xl">
             Before you wire a deposit, you want to know what is actually behind the quotation. We

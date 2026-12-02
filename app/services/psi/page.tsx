@@ -258,6 +258,12 @@ export default function PSI() {
             </div>
 
             <p className="pt-6">
+              If what you need is to qualify the factory itself before placing the order, that is a
+              separate service: <a href="/services/factory-audit" className="underline hover:text-primary-600">factory audit and inspection in China</a>.
+              PSI checks your goods; an audit checks the site, the equipment and the quality system behind them.
+            </p>
+
+            <p>
               Related reading: <a href="/blog/factory-audit-china-importers-guide" className="underline hover:text-primary-600">factory audit guide for importers</a>,{' '}
               <a href="/blog/product-safety-testing-china-standards" className="underline hover:text-primary-600">product safety testing standards</a>, and{' '}
               <a href="/blog/how-to-choose-quality-inspection-company-china-red-flags" className="underline hover:text-primary-600">how to choose an inspection company</a>.
