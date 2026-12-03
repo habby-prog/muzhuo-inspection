@@ -27,7 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 再没被重抓，11-16 的扩写等于白做；补上日期是为了给出明确的"这页变了"信号。
   const lastMod: Record<string, string> = {
     '': '2026-11-16',
-    '/es': '2026-11-23',
+    '/es': '2026-12-03',
+    '/es/inspeccion-previa-al-embarque': '2026-12-03',
     '/services': '2026-11-17',
     '/services/factory-audit': '2026-11-17',
     '/services/psi': '2026-11-17',
@@ -52,6 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     page('', 'monthly', 1),
     page('/es', 'monthly', 0.9),
+    page('/es/inspeccion-previa-al-embarque', 'monthly', 0.8),
     page('/services', 'monthly', 0.8),
     page('/services/factory-audit', 'monthly', 0.7),
     page('/services/psi', 'monthly', 0.7),

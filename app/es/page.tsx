@@ -47,8 +47,8 @@ const services = [
   {
     title: 'Inspección pre-embarque (PSI)',
     text: 'Muestreo AQL, cantidad, acabados, función, medidas, etiquetas y embalaje. Se realiza cuando la producción está terminada y al menos el 80% está embalado.',
-    href: '/blog/como-contratar-inspeccion-calidad-china-empresa-mexicana',
-    cta: 'Cómo contratar una inspección',
+    href: '/es/inspeccion-previa-al-embarque',
+    cta: 'Ver la inspección previa al embarque',
   },
   {
     title: 'Auditoría de fábrica',
