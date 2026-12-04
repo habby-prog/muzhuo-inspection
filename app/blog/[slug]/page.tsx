@@ -302,7 +302,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const related = await getRelatedPosts(params.slug);
   const seo = getBlogSeo(params.slug);
   const heading = seo?.h1 || post.title;
-  const faqItems = seo ? buildFaqItems(post.body, seo.faqs) : [];
+  // Extract FAQ Q&A from the article body even when there is no curated
+  // blog-seo entry, so new posts get FAQPage JSON-LD from their own
+  // "Frequently asked questions" section instead of silently losing it.
+  const faqItems = buildFaqItems(post.body, seo?.faqs);
   const pageUrl = `${SITE_URL}/blog/${params.slug}`;
   // html lang / og:locale are handled in app/layout.tsx (LANG_SIGNAL_SCRIPT)
   // and generateMetadata above; keep this component free of lang side effects.
