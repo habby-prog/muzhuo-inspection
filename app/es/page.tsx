@@ -59,8 +59,8 @@ const services = [
   {
     title: 'Supervisión de carga',
     text: 'Cantidad y cajas contra el packing list, condición del contenedor, secuencia de carga, trincaje y precinto, con fotos de cada paso.',
-    href: '/blog/supervision-carga-bobinas-acero-contenedores',
-    cta: 'Supervisión de contenedor',
+    href: '/es/supervision-de-carga',
+    cta: 'Ver la supervisión de carga',
   },
 ]
 
