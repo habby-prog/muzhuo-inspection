@@ -24,13 +24,19 @@ async function getPost(slug: string) {
 }
 
 async function getRelatedPosts(slug: string) {
-  const query = `*[_type == "post" && slug.current != $slug] | order(publishedAt desc) [0...3] {
+  // Pull a wider window, then keep the related block in the same language.
+  // Without this filter an English article shows the latest Spanish posts
+  // (and vice versa) because the query is ordered only by date.
+  const query = `*[_type == "post" && slug.current != $slug] | order(publishedAt desc) [0...12] {
     title,
     "slug": slug.current,
     mainImage,
     publishedAt
   }`;
-  return await client.fetch(query, { slug });
+  const posts = await client.fetch(query, { slug });
+  const isEs = isSpanishSlug(slug);
+  const sameLanguage = posts.filter((p: { slug: string }) => isSpanishSlug(p.slug) === isEs);
+  return (sameLanguage.length ? sameLanguage : posts).slice(0, 3);
 }
 
 export async function generateStaticParams() {
