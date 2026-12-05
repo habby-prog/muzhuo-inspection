@@ -25,6 +25,39 @@ export type BlogSeo = {
 }
 
 export const blogSeo: Record<string, BlogSeo> = {
+  // CTR pass 2026-12-05: pages already ranking on page 1-2 with zero clicks.
+  // Keep meta titles short enough that Google does not truncate the query.
+  'heavy-machinery-industrial-equipment-inspection-china': {
+    metaTitle: 'Heavy Machinery Inspection in China: Checklist',
+    metaDescription:
+      'What to verify before the balance: specs, test runs, safety features, spare parts, crating and loading. A field checklist for heavy equipment.',
+  },
+  'steel-plate-dimensional-inspection-tolerances-guide': {
+    metaTitle: 'Steel Plate Inspection: Tolerance Checklist',
+    metaDescription:
+      'How length, width and thickness are measured, which tolerances matter, and a real case where dimensional checks caught major deviations.',
+  },
+  'aql-sampling-explained-importers-guide': {
+    metaTitle: 'AQL Sampling Explained: ISO 2859 in Practice',
+    metaDescription:
+      'AQL 2.5 vs 4.0, sample size, Ac/Re numbers and how to read the result. A plain-English guide for importers, with worked examples.',
+  },
+  'guia-importacion-china-chile-control-calidad-certificaciones': {
+    metaTitle: 'Importar de China a Chile: Calidad y SEC',
+    metaDescription:
+      'Requisitos SEC, etiquetado, control de calidad e inspección previa al embarque para importadores chilenos. Qué revisar antes de pagar.',
+  },
+  'china-inspection-cost-2026-what-199-covers': {
+    metaTitle: 'China Inspection Cost 2026: What $199 Covers',
+    metaDescription:
+      'A $199 pre-shipment inspection vs $150–350/day quotes: what is included, what is extra, and when a small order should skip QC.',
+  },
+  'sampling-methods-quality-inspection-explained': {
+    metaTitle: 'Sampling Methods: AQL, Random & 100% Inspection',
+    metaDescription:
+      'Which sampling method fits your order? AQL (ISO 2859), random sampling, 100% inspection and skip-lot plans, with cost and risk examples.',
+  },
+
   'argentina-import-regulations-2026-quality-control': {
     metaTitle: 'Argentina Import Regulations 2026: SIMI, S-Mark and QC Checklist',
     metaDescription:

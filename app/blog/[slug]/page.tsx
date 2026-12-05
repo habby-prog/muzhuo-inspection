@@ -47,11 +47,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const metaDescription = seo?.metaDescription || post.description || `Read about ${post.title} - Insights from Muzhuo Inspection on quality control, pre-shipment inspection, and factory audit services in China.`;
   const isEs = isSpanishSlug(params.slug);
   const url = `${SITE_URL}/blog/${params.slug}`;
+  // Only append the brand when it will not push the title past the ~60
+  // character SERP limit. Long keyword titles already say enough.
+  const titleTag = metaTitle.length <= 40 ? `${metaTitle} | Muzhuo Inspection` : metaTitle;
   return {
-    title: `${metaTitle} | Muzhuo Inspection Blog`,
+    title: titleTag,
     description: metaDescription,
     openGraph: {
-      title: metaTitle,
+      title: titleTag,
       description: metaDescription,
       type: 'article',
       publishedTime: post.publishedAt,
@@ -61,7 +64,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
+      title: titleTag,
       description: metaDescription,
       images: [post.mainImage ? ogImageUrl(post.mainImage) : OG_DEFAULT.url],
     },
