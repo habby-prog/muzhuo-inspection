@@ -302,6 +302,41 @@ const ptComponents = {
   },
 };
 
+// Service CTA at the end of every article. Spanish posts get Spanish labels and
+// the Spanish landing pages (/es/...). Before 2026-12-05 every post shipped the
+// English CTA, so 46 Spanish articles all pointed at the English service pages
+// and only 7 of them linked to the Spanish PSI page at all.
+const SERVICE_CTA = {
+  en: {
+    heading: 'Need this checked before it ships?',
+    body:
+      'We inspect at the factory and supervise loading across mainland China. Reports include dated ' +
+      'photos and are issued in English, Chinese or Spanish, normally within 24 hours.',
+    links: [
+      { href: '/services/psi', label: 'Pre-shipment inspection (PSI) \u2192' },
+      { href: '/services/factory-audit', label: 'Factory audit \u2192' },
+      { href: '/container-loading-supervision', label: 'Container loading supervision \u2192' },
+      { href: '/sample-report', label: 'Sample inspection report \u2192' },
+    ],
+    continueHeading: 'Continue reading',
+    relatedHeading: 'Related reading',
+  },
+  es: {
+    heading: '\u00bfNecesitas verificar la mercanc\u00eda antes de embarcar?',
+    body:
+      'Inspeccionamos en f\u00e1brica y supervisamos la carga en toda China continental. Los informes ' +
+      'incluyen fotos fechadas y se emiten en espa\u00f1ol, ingl\u00e9s o chino, normalmente en 24 horas.',
+    links: [
+      { href: '/es/inspeccion-previa-al-embarque', label: 'Inspecci\u00f3n previa al embarque (PSI) \u2192' },
+      { href: '/es/auditoria-de-fabrica', label: 'Auditor\u00eda de f\u00e1brica \u2192' },
+      { href: '/es/supervision-de-carga', label: 'Supervisi\u00f3n de carga \u2192' },
+      { href: '/sample-report', label: 'Informe de inspecci\u00f3n de muestra \u2192' },
+    ],
+    continueHeading: 'Sigue leyendo',
+    relatedHeading: 'Lecturas relacionadas',
+  },
+};
+
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = await getPost(params.slug);
   // 未知 slug 必须返回真正的 404（此前返回 200 + 空壳页，属于 soft 404，
@@ -311,6 +346,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const related = await getRelatedPosts(params.slug);
   const seo = getBlogSeo(params.slug);
   const heading = seo?.h1 || post.title;
+  const copy = SERVICE_CTA[isSpanishSlug(params.slug) ? 'es' : 'en'];
   // Extract FAQ Q&A from the article body even when there is no curated
   // blog-seo entry, so new posts get FAQPage JSON-LD from their own
   // "Frequently asked questions" section instead of silently losing it.
@@ -418,7 +454,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         {seo?.links && seo.links.length > 0 && (
           <section className="mx-auto mt-14 border-t border-gray-200 pt-10" style={{ maxWidth: '720px' }} aria-labelledby="next-steps-heading">
             <h2 id="next-steps-heading" className="text-2xl font-bold mb-6" style={{ color: BLUE }}>
-              Continue reading
+              {copy.continueHeading}
             </h2>
             <ul className="space-y-4">
               {seo.links.map((l) => (
@@ -435,24 +471,24 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
         <section className="mx-auto mt-16 rounded-2xl border border-slate-200 bg-slate-50 p-8" style={{ maxWidth: '720px' }} aria-labelledby="services-cta-heading">
           <h2 id="services-cta-heading" className="text-xl font-bold mb-3" style={{ color: BLUE }}>
-            Need this checked before it ships?
+            {copy.heading}
           </h2>
           <p className="text-slate-600 mb-5 text-sm leading-6">
-            We inspect at the factory and supervise loading across mainland China. Reports include dated
-            photos and are issued in English, Chinese or Spanish, normally within 24 hours.
+            {copy.body}
           </p>
           <ul className="grid gap-3 sm:grid-cols-2 text-sm font-semibold">
-            <li><a href="/services/psi" className="block rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-primary-500" style={{ color: BLUE }}>Pre-shipment inspection (PSI) →</a></li>
-            <li><a href="/services/factory-audit" className="block rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-primary-500" style={{ color: BLUE }}>Factory audit →</a></li>
-            <li><a href="/container-loading-supervision" className="block rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-primary-500" style={{ color: BLUE }}>Container loading supervision →</a></li>
-            <li><a href="/sample-report" className="block rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-primary-500" style={{ color: BLUE }}>Sample inspection report →</a></li>
+            {copy.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="block rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-primary-500" style={{ color: BLUE }}>{l.label}</a>
+              </li>
+            ))}
           </ul>
         </section>
 
         {related && related.length > 0 && (
           <section className="mx-auto mt-16 border-t border-gray-200 pt-10" style={{ maxWidth: '720px' }} aria-labelledby="related-heading">
             <h2 id="related-heading" className="text-2xl font-bold mb-6" style={{ color: BLUE }}>
-              Related reading
+              {copy.relatedHeading}
             </h2>
             <ul className="space-y-4">
               {related.map((r: any) => (
