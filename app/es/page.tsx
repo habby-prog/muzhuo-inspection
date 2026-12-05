@@ -53,8 +53,8 @@ const services = [
   {
     title: 'Auditoría de fábrica',
     text: 'Entidad legal, capacidad real, equipo, sistema de calidad y condiciones de trabajo. Antes de pagar el anticipo, no después.',
-    href: '/blog/como-verificar-proveedor-china-cumple-normas-mexicanas',
-    cta: 'Verificar un proveedor',
+    href: '/es/auditoria-de-fabrica',
+    cta: 'Ver la auditoría de fábrica',
   },
   {
     title: 'Supervisión de carga',
