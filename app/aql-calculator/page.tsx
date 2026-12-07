@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Info } from 'lucide-react'
+import { CALC_FAQS } from './faqs'
 
 // --- AQL Data ---
 const LOT_SIZE_TABLE = [
@@ -227,6 +228,14 @@ export default function AQLCalculator() {
   return (
     <div className="py-24 bg-slate-50 min-h-screen">
       <div className="container mx-auto px-4 max-w-5xl">
+        <nav className="flex mb-8 text-sm text-slate-400" aria-label="Breadcrumb">
+          <ol className="inline-flex items-center space-x-2">
+            <li><a href="/" className="hover:text-primary-600">Home</a></li>
+            <li><span className="mx-2">/</span></li>
+            <li className="text-slate-500">AQL Calculator</li>
+          </ol>
+        </nav>
+
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-black mb-4 uppercase">AQL Calculator</h1>
           <p className="text-xl text-slate-500">
@@ -473,6 +482,113 @@ export default function AQLCalculator() {
           )}
 
         </div>
+
+        <section className="mt-20 max-w-3xl mx-auto text-slate-700">
+          <h2 className="text-2xl md:text-3xl font-black mb-6 text-slate-900">What the calculator is telling you</h2>
+          <p className="mb-4 leading-relaxed">
+            A sampling plan has three moving parts, and the result boxes show all three: the sample size
+            (how many units are pulled from the lot), Ac (the highest number of defects that still
+            passes) and Re (the number at which the lot fails). The rule is one-sided and simple. Count
+            the defects found in the sample, compare the count with Ac and Re, and stop there. There is
+            no averaging and no judgement call once the count is fixed.
+          </p>
+          <p className="mb-4 leading-relaxed">
+            AQL itself is neither a target defect rate nor a guarantee. It is the quality level the plan
+            is designed to accept most of the time, which is why a lot sitting exactly at that rate
+            still fails a predictable share of inspections. Two parties who agreed on AQL 2.5 can
+            therefore disagree about a result without either side misreading the table; in practice the
+            argument is about classification, not arithmetic.
+          </p>
+          <p className="mb-8 leading-relaxed">
+            The combined plan at the bottom of the tool merges the three defect classes into one sample,
+            so the same units are checked for critical, major and minor defects at once. Splitting that
+            sample across styles allocates it by quantity, which is what most factories mean by a mixed
+            lot.
+          </p>
+
+          <h2 className="text-2xl md:text-3xl font-black mb-4 mt-12 text-slate-900">
+            AQL values buyers commonly put in the contract
+          </h2>
+          <p className="mb-6 leading-relaxed">
+            Three defect classes, three numbers. The table below is the convention seen in most
+            consumer-goods purchase orders. Treat it as a starting point to negotiate from, not as a
+            rule that overrides the signed contract.
+          </p>
+          <div className="overflow-x-auto mb-8">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-slate-100 text-left">
+                  <th className="p-3 font-bold">Defect class</th>
+                  <th className="p-3 font-bold">AQL often used</th>
+                  <th className="p-3 font-bold">What it covers</th>
+                  <th className="p-3 font-bold">Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-slate-200 align-top">
+                  <td className="p-3 font-semibold">Critical</td>
+                  <td className="p-3 tabular-nums">0.65 (0.0 in some contracts)</td>
+                  <td className="p-3">Safety, legal compliance, or a unit that cannot be used at all</td>
+                  <td className="p-3">exposed live wiring, a prohibited substance, a weld that separates under load</td>
+                </tr>
+                <tr className="border-b border-slate-200 align-top">
+                  <td className="p-3 font-semibold">Major</td>
+                  <td className="p-3 tabular-nums">2.5</td>
+                  <td className="p-3">Function or saleability affected for the end user</td>
+                  <td className="p-3">a switch that does not work, a missing accessory, the wrong size label</td>
+                </tr>
+                <tr className="border-b border-slate-200 align-top">
+                  <td className="p-3 font-semibold">Minor</td>
+                  <td className="p-3 tabular-nums">4.0</td>
+                  <td className="p-3">Cosmetic or packaging flaws that do not affect use</td>
+                  <td className="p-3">scuffs, uneven stitching, a dented carton</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="text-2xl md:text-3xl font-black mb-4 mt-12 text-slate-900">
+            Worked example: 3,000 units at Level II and AQL 2.5
+          </h2>
+          <ol className="list-decimal pl-6 space-y-2 mb-8 leading-relaxed">
+            <li>A lot of 3,000 units falls in the 1,201 to 3,200 row, which gives code letter K.</li>
+            <li>At General Inspection Level II, code K means a sample of 125 units.</li>
+            <li>In the AQL 2.5 column, 125 units give Ac 7 and Re 8.</li>
+            <li>
+              Seven or fewer major defects in the sample passes that class; eight fails it. For the same
+              lot, AQL 1.0 gives 3/4 and AQL 4.0 gives 10/11, so the acceptance number, not the AQL
+              label, is what an inspector carries to the floor.
+            </li>
+          </ol>
+
+          <h2 className="text-2xl md:text-3xl font-black mb-4 mt-12 text-slate-900">
+            Where the calculator stops
+          </h2>
+          <p className="mb-8 leading-relaxed">
+            The plan decides how many units to check and when to stop counting. It does not decide what
+            to check: function tests, packaging and carton drop, label and barcode verification, and
+            measurements against a spec sheet are scope decisions written separately. Nor does it settle
+            classification, and whether a scuff is major or minor changes the result more often than the
+            arithmetic does. Both belong in the checklist agreed before the visit. The{' '}
+            <a href="/aql-calculator-guide" className="text-primary-600 underline">AQL sampling guide</a>{' '}
+            explains the tables behind this page, and{' '}
+            <a href="/services/psi" className="text-primary-600 underline">pre-shipment inspection</a>{' '}
+            covers what an on-site check includes.
+          </p>
+
+          <h2 className="text-2xl md:text-3xl font-black mb-6 mt-12 text-slate-900">
+            Questions about using the numbers
+          </h2>
+          <div className="space-y-6">
+            {CALC_FAQS.map((f: { q: string; a: string }) => (
+              <div key={f.q}>
+                <h3 className="text-lg font-bold mb-2 text-slate-900">{f.q}</h3>
+                <p className="leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
       </div>
     </div>
   )
