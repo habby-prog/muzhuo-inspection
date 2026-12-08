@@ -33,6 +33,18 @@ const FAQS: { q: string; a: string }[] = [
     q: 'Do you audit outside China?',
     a: 'No. At present we only carry out factory audits inside mainland China. If your supplier is outside China, this service is not available.',
   },
+  {
+    q: 'Can a factory audit be done by live video?',
+    a: 'It can cover part of the ground and none of the evidence. A live video walk can show that a line exists and that people are working, but the frame is controlled by the person holding the phone: the licence is shown only if the host chooses to show it, and the warehouse corners, scrap area, calibration labels and incoming inspection records are not inspected unless the host walks to them. An audit assumes the opposite, because the auditor chooses the route, opens the cabinets and photographs what is there. Video is useful as a screening step, not as a substitute for an on-site report.',
+  },
+  {
+    q: 'Is a factory audit the same as a pre-shipment inspection?',
+    a: 'No. An audit judges the supplier and the site, before the first order or between orders. A pre-shipment inspection judges one lot of finished goods against an AQL sampling plan before the balance is paid. A supplier can pass an audit and still produce a failing lot, and a factory can fail an audit and still ship one acceptable order, so most importers use both at different points in the same order.',
+  },
+  {
+    q: 'What if the factory refuses an audit?',
+    a: 'That is itself a finding. A supplier who will not allow an independent audit before the first order is asking you to carry the risk without evidence. A refused or restricted audit is reported as refused or restricted, and the report states what the factory would not allow. Some refusals are practical, such as a customer line that cannot be photographed or a confidentiality agreement; those are normally resolved by agreeing the scope with the factory before the visit.',
+  },
 ]
 
 export default function FactoryAudit() {
@@ -185,6 +197,103 @@ export default function FactoryAudit() {
               control, and because your own customers may ask you about them.
             </p>
 
+            <h2 className="text-2xl font-bold pt-4">What happens on the day of the audit</h2>
+            <p>
+              An audit is neither a surprise visit nor an interview. The auditor works from a fixed
+              sequence, so that the same evidence is collected at every site and two audits can be
+              compared:
+            </p>
+            <ol className="list-decimal pl-8 space-y-2">
+              <li><strong>Opening.</strong> The factory states who is present and hands over the business licence and the documents it wants considered. The auditor explains what will be photographed.</li>
+              <li><strong>Entity check first.</strong> The name on the licence is compared with the quotation, the bank account and the sign at the gate before anything else is discussed.</li>
+              <li><strong>Site walk.</strong> Warehouse, incoming material, production lines, in-process work, finished goods and packing. The route is chosen by the auditor, not by the host, and it includes the areas a tour usually skips.</li>
+              <li><strong>Records sampling.</strong> Recent incoming inspections, in-process checks, final inspection records, the defect log and calibration certificates, read against the goods actually on the floor.</li>
+              <li><strong>Process and workforce questions.</strong> Who performs the key process for your product, what happens when it goes wrong, and who signs it off.</li>
+              <li><strong>Closing.</strong> Findings are read back to the factory while the auditor is still on site, and anything that could not be verified is written down as not verified rather than assumed.</li>
+            </ol>
+            <p>
+              That last point is the one buyers underrate. A report that says what was seen, and
+              separately what could not be seen, is more useful than a report that fills every section.
+            </p>
+
+            <h2 className="text-2xl font-bold pt-4">Factory audit, supplier verification and pre-shipment inspection</h2>
+            <p>
+              Three different checks get sold under similar names, and they answer three different
+              questions. Buying the wrong one wastes a fee and, worse, creates a false sense of cover.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b-2 border-slate-300">
+                    <th className="py-2 pr-4 font-bold">&nbsp;</th>
+                    <th className="py-2 pr-4 font-bold">Factory audit</th>
+                    <th className="py-2 pr-4 font-bold">Supplier verification</th>
+                    <th className="py-2 font-bold">Pre-shipment inspection</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-slate-200 align-top">
+                    <td className="py-3 pr-4 font-semibold">Answers</td>
+                    <td className="py-3 pr-4">Can this site make my order, at my volume, under control?</td>
+                    <td className="py-3 pr-4">Is this supplier a real, registered company at this address?</td>
+                    <td className="py-3">Is this lot of finished goods acceptable?</td>
+                  </tr>
+                  <tr className="border-b border-slate-200 align-top">
+                    <td className="py-3 pr-4 font-semibold">Used</td>
+                    <td className="py-3 pr-4">Before the first order, or periodically on an existing supplier</td>
+                    <td className="py-3 pr-4">Before paying a deposit to a supplier you have not met</td>
+                    <td className="py-3">After production, before the balance is paid</td>
+                  </tr>
+                  <tr className="border-b border-slate-200 align-top">
+                    <td className="py-3 pr-4 font-semibold">On site</td>
+                    <td className="py-3 pr-4">Full walk of premises, records and equipment, with photographs</td>
+                    <td className="py-3 pr-4">Address, entity and contact confirmed</td>
+                    <td className="py-3">Sample drawn from finished goods and inspected against an AQL plan</td>
+                  </tr>
+                  <tr className="border-b border-slate-200 align-top">
+                    <td className="py-3 pr-4 font-semibold">Output</td>
+                    <td className="py-3 pr-4">Findings by section, classified critical, major or minor</td>
+                    <td className="py-3 pr-4">Confirmation of existence and identity</td>
+                    <td className="py-3">Accept or reject, with the defect list and photos</td>
+                  </tr>
+                  <tr className="align-top">
+                    <td className="py-3 pr-4 font-semibold">Not a substitute for</td>
+                    <td className="py-3 pr-4">A product test, or an inspection of the order itself</td>
+                    <td className="py-3 pr-4">An audit of capability</td>
+                    <td className="py-3">Production control between inspections</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              In practice they are bought in sequence: verify the company, audit the site, then inspect
+              the goods you are about to pay for. The <a href="/services/psi" className="underline hover:text-primary-600">pre-shipment inspection</a> page
+              covers the third step in detail, and a <a href="/sample-report" className="underline hover:text-primary-600">sample inspection report</a> shows
+              what the output of any of these checks looks like before you buy one.
+            </p>
+
+            <h2 className="text-2xl font-bold pt-4">Can a factory audit be done by live video?</h2>
+            <p>
+              Buyers ask this often, usually after a supplier has offered a video call instead of a
+              visit. A live video walk is genuinely useful for some things, and it is not an audit.
+            </p>
+            <p>What a video call can show you: that a production line exists, that people are working on it, roughly how large the site is, and whether the product on the line looks like the product you ordered.</p>
+            <p>What it cannot show you, because the host controls the frame:</p>
+            <ul className="list-disc pl-8 space-y-2">
+              <li>Whether the name on the business licence matches the company you are paying — the certificate appears only if someone chooses to hold it up.</li>
+              <li>The warehouse corners, the scrap and rework area, or a second workshop the host does not walk to.</li>
+              <li>Calibration labels, maintenance logs and incoming inspection records at a resolution you can actually read.</li>
+              <li>Whether the machine on screen is the machine that will run your order, or a neighbour's.</li>
+              <li>Whether the building, the staff and the stock belong to the company at all.</li>
+            </ul>
+            <p>
+              An audit is built on the opposite assumption: the auditor decides the route, opens the
+              cabinets and photographs what is there, including what the host would rather not show. A
+              video is a reasonable screening step before you spend on an audit, and a reasonable way to
+              keep an eye on a running order. It is not a substitute for a report that states what an
+              independent person saw on site.
+            </p>
+
             <h2 className="text-2xl font-bold pt-4">What audits usually turn up</h2>
             <p>
               The findings are rarely fraud. More often they are gaps between what a supplier believes
@@ -265,7 +374,7 @@ export default function FactoryAudit() {
             <p className="pt-6">
               Related reading: <a href="/blog/factory-audit-china-importers-guide" className="underline hover:text-primary-600">factory audit guide for importers</a>,{' '}
               <a href="/blog/how-to-choose-quality-inspection-company-china-red-flags" className="underline hover:text-primary-600">how to choose an inspection company</a>, and{' '}
-              <a href="/blog/quality-control-vs-quality-assurance-importers" className="underline hover:text-primary-600">quality control vs quality assurance</a>.
+              <a href="/blog/quality-control-vs-quality-assurance-importers" className="underline hover:text-primary-600">quality control vs quality assurance</a>. For the step that follows an audit, see the <a href="/services/psi" className="underline hover:text-primary-600">pre-shipment inspection service</a> and a <a href="/sample-report" className="underline hover:text-primary-600">sample report</a>.
             </p>
           </div>
         </div>
